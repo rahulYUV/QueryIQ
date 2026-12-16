@@ -42,7 +42,7 @@ QueryIQ uses a small language model running locally on the CPU to interpret user
 
 Once the initial setup and model downloads are complete, the application can operate completely offline on the computer or server hosting QueryIQ.
 
-QueryIQ is a final-year project based on the faculty specification [A System and Method for Privacy-Preserving Offline Language-to-Visualization Conversion](<Comp Spec_Privacy-Preserving Offline Language_18.02.2026.docx>).
+QueryIQ is a final-year project based on the faculty specification *A System and Method for Privacy-Preserving Offline Language-to-Visualization Conversion*.
 
 ## Features
 
@@ -84,14 +84,12 @@ Start from the QueryIQ project folder.
 **Windows (PowerShell)**
 
 ```powershell
-Set-Location queryiq
 .\start.bat
 ```
 
 **macOS / Linux**
 
 ```bash
-cd queryiq
 bash start.sh
 ```
 
@@ -133,7 +131,7 @@ Follow these steps to explore QueryIQ:
 
 8. Use **Download CSV** to export the result.
 
-For manual installation, Windows Power BI integration, and team deployment, refer to the [Application README](queryiq/README.md).
+For manual installation, Windows Power BI integration, and team deployment, refer to the [Setup and administration](docs/SETUP.md).
 
 ## Use Your Own Data
 
@@ -205,7 +203,7 @@ Administrators can:
 By default, QueryIQ stores application state and imported datasets under:
 
 ```text
-queryiq/data/server/
+data/server/
 ```
 
 ## Export Results
@@ -218,7 +216,7 @@ QueryIQ provides options to export analytical results.
 | Open in Power BI | Download a Power BI project archive containing the result data. |
 | Windows Helper   | Optionally open the generated project in Power BI Desktop.      |
 
-**Note:** Generated Power BI project files have passed schema checks. Opening them directly in Power BI Desktop remains pending validation, as documented in the [Patent Claim Map](queryiq/docs/PATENT_MAP.md).
+**Note:** Generated Power BI project files have passed schema checks. Opening them directly in Power BI Desktop remains pending validation, as documented in the [Patent Claim Map](docs/PATENT_MAP.md).
 
 ## How It Works
 
@@ -256,12 +254,12 @@ QueryIQ can also use a fine-tuned model.
 To enable the fine-tuned Round 2 model, place the following file at the specified location:
 
 ```text
-queryiq/models/queryiq-q4_k_m.gguf
+models/queryiq-q4_k_m.gguf
 ```
 
 When available, QueryIQ automatically prefers this model over the default base model.
 
-For details about obtaining or reproducing the fine-tuned model, refer to the [Fine-Tuning Report](queryiq/docs/FINETUNING.md).
+For details about obtaining or reproducing the fine-tuned model, refer to the [Fine-Tuning Report](docs/FINETUNING.md).
 
 ## Technology Stack
 
@@ -282,7 +280,7 @@ QueryIQ includes automated tests and evaluation tools to validate its analytical
 
 ### Backend Tests
 
-Run the following commands from the `queryiq/` directory with the Python environment active and dependencies and models installed:
+Run the following commands from the repository root with the Python environment active and dependencies and models installed:
 
 ```bash
 python -m pytest
@@ -304,7 +302,7 @@ python eval/run_eval.py --set heldout4
 
 ### Frontend Tests
 
-From the `queryiq/web/` directory:
+From the `web/` directory:
 
 ```bash
 npm ci
@@ -325,27 +323,30 @@ The recorded held-out retail evaluation used the default rules mode (`always`).
 
 **Important:** Actual accuracy depends on the dataset schema, available definitions, business rules, and how users phrase their questions.
 
-For detailed results, dataset-wise comparisons, and limitations, see the [Evaluation Report](queryiq/docs/EVAL.md).
+For detailed results, dataset-wise comparisons, and limitations, see the [Evaluation Report](docs/EVAL.md).
 
 ## Project Structure
 
 ```text
 QueryIQ/
-├── queryiq/
-│   ├── src/queryiq/
-│   │   ├── core/        # Question-to-answer pipeline
-│   │   ├── data/        # Dataset import and preparation
-│   │   ├── nlu/         # Question interpretation and model inference
-│   │   ├── query/       # Query frames and SQL generation
-│   │   ├── server/      # FastAPI application
-│   │   └── viz/         # Chart selection and exports
-│   ├── web/             # React and TypeScript frontend
-│   ├── data/synthetic/  # Retail demo CSV files
-│   ├── tests/
-│   ├── eval/
-│   ├── scripts/
-│   ├── finetune/
-│   └── docs/
+├── src/queryiq/
+│   ├── core/        # Question-to-answer pipeline
+│   ├── data/        # Dataset import and preparation
+│   ├── nlu/         # Question interpretation and model inference
+│   ├── query/       # Query frames and SQL generation
+│   ├── server/      # FastAPI application
+│   └── viz/         # Chart selection and exports
+├── web/             # React and TypeScript frontend
+├── data/synthetic/  # Retail demo CSV files
+├── tests/
+├── eval/
+├── scripts/
+├── finetune/
+├── docs/
+├── pyproject.toml
+├── requirements.txt
+├── start.bat
+├── start.sh
 └── README.md
 ```
 
@@ -353,12 +354,11 @@ QueryIQ/
 
 Explore the additional documentation for more technical details:
 
-- [Architecture Documentation](queryiq/docs/ARCHITECTURE.md)
-- [Evaluation Results and Limitations](queryiq/docs/EVAL.md)
-- [Fine-Tuning Report](queryiq/docs/FINETUNING.md)
-- [Patent Claim Map](queryiq/docs/PATENT_MAP.md)
-- [Functionality Mapping Spreadsheet](<Functionality_Mapping_Table (1).xlsx>)
-- [Application README](queryiq/README.md)
+- [Architecture Documentation](docs/ARCHITECTURE.md)
+- [Evaluation Results and Limitations](docs/EVAL.md)
+- [Fine-Tuning Report](docs/FINETUNING.md)
+- [Patent Claim Map](docs/PATENT_MAP.md)
+- [Setup and administration](docs/SETUP.md)
 
 ## Author
 

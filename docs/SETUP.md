@@ -1,4 +1,4 @@
-# QueryIQ — Offline AI Data Analytics
+# QueryIQ setup and administration
 
 See the [project README](../README.md) for the retail demo, project overview, and documentation index.
 
@@ -11,20 +11,18 @@ Language-to-Visualization Conversion"*.
 * **One-click Power BI (Windows):** download the helper from an answer's "Open in Power BI" hint, run `install.bat` once, and the button then opens the chart in Power BI Desktop. Elsewhere it downloads the project.
 * **Ask in the words you use:** "Q1 FY25", "financial year 2024-25", "make it a pie chart", "now only for Technology". The financial year starts in April unless the dataset says otherwise.
 * **For people who own the data:** upload files, say what each column means, and teach it your business: your own metrics, rules, financial year and examples.
-* **For the project report:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (design, security, patent claim map) and [`docs/EVAL.md`](docs/EVAL.md) (accuracy, measured honestly).
+* **For the project report:** [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) (design, security, patent claim map) and [`docs/EVAL.md`](EVAL.md) (accuracy, measured honestly).
 
 ## Quick start
 
-Use Python 3.11 or later and Node.js 24 with npm. The first run needs internet access to install dependencies
+Run all commands from the repository root. Use Python 3.11 or later and Node.js 24 with npm. The first run needs internet access to install dependencies
 and download the models.
 
 ```powershell
-Set-Location queryiq
 .\start.bat
 ```
 
 ```bash
-cd queryiq
 bash start.sh
 ```
 
@@ -32,7 +30,7 @@ That script creates a virtual environment, installs everything, downloads the mo
 app, and starts the server at **http://127.0.0.1:8000**. Open it, create the administrator account, click
 **Try the retail demo**, and ask something like *"monthly sales for 2024 by category"*.
 
-For manual setup on macOS or Linux, run the following from this directory.
+For manual setup on macOS or Linux, run the following from the repository root.
 
 ```bash
 python3 -m venv .venv
@@ -43,7 +41,7 @@ python scripts/download_model.py
 python -m queryiq.server
 ```
 
-For manual setup in Windows PowerShell, run the following from this directory.
+For manual setup in Windows PowerShell, run the following from the repository root.
 
 ```powershell
 python -m venv .venv
@@ -100,7 +98,7 @@ Administrator tools from the command line: `python -m queryiq.server create-user
 
 ## Developing
 
-Run the Python checks from this directory with the virtual environment active.
+Run the Python checks from the repository root with the virtual environment active.
 
 ```text
 python -m pytest
@@ -132,6 +130,6 @@ Vite serves the frontend on port 5173 by default and proxies `/api` to port 8000
 ## Current limits
 
 The app automatically uses the round 2 fine-tuned model when its GGUF is present and falls back to the base model
-otherwise. See the [fine-tuning report](docs/FINETUNING.md) for model setup and the [evaluation report](docs/EVAL.md)
+otherwise. See the [fine-tuning report](FINETUNING.md) for model setup and the [evaluation report](EVAL.md)
 for accuracy limits. Tableau export and single sign-on are pending. Power BI Desktop compatibility and performance
 on an 8 GB machine still need verification.
